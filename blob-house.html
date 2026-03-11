@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billions Network — Premium Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #1a3aff;
+    --blue-mid: #2d54ff;
+    --blue-bright: #4d78ff;
+    --blue-light: #7aa3ff;
+    --teal-bg: #7de8d4;
+    --white: #ffffff;
+    --gold: #f5c842;
+    --gold-dark: #c9a020;
+    --dark: #0a0a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(160deg, #5ad8c8 0%, #7de8d4 40%, #a8f0e8 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Floating orbs in background */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.25;
+    pointer-events: none;
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  body::before {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, var(--blue-bright), transparent);
+    top: -100px; left: -100px;
+  }
+  body::after {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--gold), transparent);
+    bottom: -80px; right: -80px;
+    animation-delay: -4s;
+  }
+
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(30px, 20px) scale(1.1); }
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease both;
+  }
+  .header .tag {
+    display: inline-block;
+    background: var(--dark);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1.1;
+    text-shadow: 0 2px 0 rgba(255,255,255,0.4);
+  }
+  .header h1 span { color: var(--blue-deep); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== HOUSE SCENE ========== */
+  .scene {
+    position: relative;
+    width: 560px;
+    max-width: 95vw;
+    animation: riseUp 1s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+  }
+
+  @keyframes riseUp {
+    from { opacity: 0; transform: translateY(60px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Ground */
+  .ground {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 28px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, transparent 100%);
+    border-radius: 50%;
+    filter: blur(8px);
+  }
+
+  /* ===== BLOB HOUSE SHAPE ===== */
+  .house-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .house-body {
+    position: relative;
+    width: 480px;
+    height: 360px;
+    max-width: 95vw;
+  }
+
+  /* The blob SVG background */
+  .blob-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 20px 40px rgba(26,58,255,0.45)) drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  }
+
+  /* Roof bump (top center lobe) */
+  .roof-section {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    text-align: center;
+  }
+
+  /* Chimney */
+  .chimney {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 64px;
+    background: linear-gradient(90deg, #1429cc, var(--blue-deep), #1d40e0);
+    border-radius: 8px 8px 0 0;
+    border: 3px solid white;
+    border-bottom: none;
+    overflow: visible;
+  }
+  .chimney::before {
+    content: '';
+    position: absolute;
+    top: -10px; left: -6px; right: -6px;
+    height: 14px;
+    background: white;
+    border-radius: 4px;
+  }
+  /* Smoke */
+  .smoke {
+    position: absolute;
+    top: -55px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .puff {
+    border-radius: 50%;
+    background: rgba(255,255,255,0.7);
+    animation: puff 3s ease-in-out infinite;
+  }
+  .puff:nth-child(1) { width: 12px; height: 12px; animation-delay: 0s; }
+  .puff:nth-child(2) { width: 18px; height: 18px; animation-delay: 0.5s; }
+  .puff:nth-child(3) { width: 10px; height: 10px; animation-delay: 1s; }
+
+  @keyframes puff {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+    50% { transform: translateY(-12px) scale(1.2); opacity: 0.3; }
+  }
+
+  /* ===== Windows (Eyes of blob) ===== */
+  .windows-row {
+    position: absolute;
+    top: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 52px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .window-frame {
+    position: relative;
+    width: 88px;
+    height: 118px;
+    background: #060a1a;
+    border-radius: 50px;
+    border: 5px solid white;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.15), inset 0 4px 20px rgba(255,200,0,0.08), 0 8px 24px rgba(0,0,0,0.4);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .window-frame:hover { transform: scale(1.05); }
+
+  /* Light glow inside window */
+  .window-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(255,220,100,0.18) 0%, transparent 70%);
+    animation: windowGlow 4s ease-in-out infinite alternate;
+  }
+  @keyframes windowGlow {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+  }
+
+  /* Window "pupil" highlight */
+  .window-dot {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 10px;
+    height: 10px;
+    background: rgba(255,255,255,0.55);
+    border-radius: 50%;
+  }
+  .window-dot2 {
+    position: absolute;
+    top: 28px;
+    right: 14px;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+  }
+
+  /* Window blinds lines */
+  .blinds {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 8px;
+    opacity: 0.25;
+  }
+  .blind-line {
+    height: 2px;
+    background: rgba(255,220,100,0.8);
+    border-radius: 1px;
+  }
+
+  /* ===== Door ===== */
+  .door-area {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .door-step {
+    width: 90px;
+    height: 10px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.3), rgba(255,255,255,0.5), rgba(255,255,255,0.3));
+    border-radius: 4px 4px 0 0;
+  }
+
+  .door {
+    width: 72px;
+    height: 100px;
+    background: linear-gradient(180deg, #0a1a88 0%, #0c1e99 100%);
+    border-radius: 36px 36px 0 0;
+    border: 4px solid white;
+    border-bottom: none;
+    position: relative;
+    box-shadow: inset 0 4px 20px rgba(0,0,0,0.5), 0 0 0 2px rgba(255,255,255,0.1);
+    overflow: hidden;
+  }
+  .door::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 28px 28px 0 0;
+    border: 2px solid rgba(255,255,255,0.12);
+  }
+  /* Door arch glass */
+  .door-arch {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 28px;
+    background: radial-gradient(ellipse, rgba(255,220,100,0.3) 0%, transparent 80%);
+    border-radius: 50%;
+  }
+  /* Door knob */
+  .door-knob {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--gold);
+  }
+  /* Door number */
+  .door-number {
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 1px;
+  }
+
+  /* ===== Side ear "wings" / Garage wings ===== */
+  .ear-left, .ear-right {
+    position: absolute;
+    top: 130px;
+    width: 50px;
+    height: 80px;
+    background: linear-gradient(180deg, var(--blue-mid), var(--blue-deep));
+    border-radius: 12px;
+    border: 4px solid white;
+    box-shadow: inset 0 2px 8px rgba(255,255,255,0.1);
+  }
+  .ear-left { left: 6px; border-radius: 14px 6px 6px 14px; }
+  .ear-right { right: 6px; border-radius: 6px 14px 14px 6px; }
+
+  /* Small windows on ears */
+  .ear-window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 30px;
+    background: #060a1a;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.5);
+  }
+
+  /* ===== Address / Nameplate ===== */
+  .nameplate {
+    position: absolute;
+    bottom: 30px;
+    right: 22px;
+    background: var(--dark);
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    white-space: nowrap;
+  }
+
+  /* ===== Antenna ===== */
+  .antenna {
+    position: absolute;
+    top: -88px;
+    left: calc(50% - 100px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .antenna-ball {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold-dark);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 90%, 100% { opacity: 1; }
+    95% { opacity: 0.2; }
+  }
+  .antenna-pole {
+    width: 3px;
+    height: 44px;
+    background: white;
+    border-radius: 2px;
+  }
+
+  /* Roof solar panel */
+  .solar {
+    position: absolute;
+    top: 20px;
+    right: 80px;
+    width: 50px;
+    height: 30px;
+    background: linear-gradient(135deg, #0a2a88, #1a40cc, #0a2a88);
+    border: 3px solid rgba(255,255,255,0.6);
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 2px;
+    padding: 2px;
+    transform: rotate(-8deg);
+  }
+  .solar-cell {
+    background: linear-gradient(135deg, #0a35aa, #2050dd);
+    border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* ===== Footer info ===== */
+  .info-bar {
+    display: flex;
+    gap: 28px;
+    margin-top: 36px;
+    animation: fadeUp 1s ease 0.6s both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .info-pill {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 100px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--dark);
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .info-pill .icon {
+    font-size: 18px;
+  }
+  .info-pill strong {
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Badge */
+  .badge {
+    position: absolute;
+    top: -16px;
+    right: -18px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #1a0a00;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 6px 12px;
+    border-radius: 100px;
+    border: 2px solid white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    animation: badgePop 0.6s cubic-bezier(0.34,1.56,0.64,1) 1s both;
+    white-space: nowrap;
+  }
+  @keyframes badgePop {
+    from { transform: scale(0) rotate(-10deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  /* Landscaping */
+  .landscaping {
+    position: absolute;
+    bottom: -18px;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+  }
+  .bush {
+    width: 42px;
+    height: 30px;
+    background: radial-gradient(ellipse at 50% 80%, #1a8a4a, #0d5a2e);
+    border-radius: 50% 50% 0 0;
+    border-bottom: 3px solid rgba(0,0,0,0.2);
+    box-shadow: inset 0 -4px 8px rgba(0,0,0,0.2);
+  }
+  .bush.small {
+    width: 28px;
+    height: 20px;
+  }
+
+  /* Star decorations */
+  .star {
+    position: fixed;
+    color: white;
+    font-size: 14px;
+    opacity: 0;
+    animation: starFloat 6s ease-in-out infinite;
+  }
+  .star:nth-child(1) { top: 12%; left: 8%; animation-delay: 0s; }
+  .star:nth-child(2) { top: 20%; right: 10%; animation-delay: 1.5s; }
+  .star:nth-child(3) { top: 65%; left: 5%; animation-delay: 3s; }
+  .star:nth-child(4) { top: 75%; right: 7%; animation-delay: 4.5s; }
+  @keyframes starFloat {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
+    50% { opacity: 0.7; transform: translateY(-15px) scale(1); }
+  }
+
+  .sub-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: rgba(10,10,26,0.6);
+    margin-top: 20px;
+    letter-spacing: 0.3px;
+    animation: fadeUp 1s ease 0.9s both;
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="star">✦</div>
+<div class="star">✧</div>
+<div class="star">✦</div>
+<div class="star">✧</div>
+
+<!-- Header -->
+<div class="header">
+  <div class="tag">✦ Billions Network ✦</div>
+  <h1>Premium <span>Estate</span><br>Residence</h1>
+</div>
+
+<!-- House Scene -->
+<div class="scene">
+  <div class="badge">ULTRA PREMIUM</div>
+
+  <div class="house-wrap">
+    <div class="house-body">
+
+      <!-- Blob SVG shape (the house body) -->
+      <svg class="blob-svg" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#3a68ff;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#1a3aff;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#0f27cc;stop-opacity:1" />
+          </linearGradient>
+          <linearGradient id="shineGrad" x1="0%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" style="stop-color:rgba(255,255,255,0.25);stop-opacity:1" />
+            <stop offset="100%" style="stop-color:rgba(255,255,255,0);stop-opacity:1" />
+          </linearGradient>
+          <filter id="innerShadow">
+            <feFlood flood-color="rgba(0,0,40,0.35)" result="color"/>
+            <feComposite in="color" in2="SourceGraphic" operator="in" result="shadow"/>
+            <feGaussianBlur in="shadow" stdDeviation="6"/>
+            <feComposite in="SourceGraphic" in2="shadow" operator="over"/>
+          </filter>
+        </defs>
+
+        <!-- White outline (sticker effect) -->
+        <path d="M 240 18
+                 C 285 18, 340 28, 370 52
+                 C 400 76, 412 110, 412 136
+                 C 426 136, 452 140, 456 162
+                 C 460 182, 450 206, 428 210
+                 C 420 240, 406 268, 384 288
+                 C 362 308, 330 318, 300 322
+                 C 280 326, 260 328, 240 328
+                 C 220 328, 200 326, 180 322
+                 C 150 318, 118 308, 96 288
+                 C 74 268, 60 240, 52 210
+                 C 30 206, 20 182, 24 162
+                 C 28 140, 54 136, 68 136
+                 C 68 110, 80 76, 110 52
+                 C 140 28, 195 18, 240 18 Z"
+              fill="white"/>
+
+        <!-- Main blue body -->
+        <path d="M 240 28
+                 C 283 28, 336 38, 364 60
+                 C 392 82, 402 114, 402 138
+                 C 414 139, 440 144, 444 163
+                 C 448 180, 439 202, 420 206
+                 C 412 234, 398 260, 378 280
+                 C 358 300, 328 310, 300 314
+                 C 280 318, 260 320, 240 320
+                 C 220 320, 200 318, 180 314
+                 C 152 310, 122 300, 102 280
+                 C 82 260, 68 234, 60 206
+                 C 41 202, 32 180, 36 163
+                 C 40 144, 66 139, 78 138
+                 C 78 114, 88 82, 116 60
+                 C 144 38, 197 28, 240 28 Z"
+              fill="url(#bodyGrad)"/>
+
+        <!-- Shine overlay -->
+        <path d="M 240 28
+                 C 283 28, 336 38, 364 60
+                 C 392 82, 402 114, 402 138
+                 C 340 100, 190 95, 78 138
+                 C 78 114, 88 82, 116 60
+                 C 144 38, 197 28, 240 28 Z"
+              fill="url(#shineGrad)" opacity="0.6"/>
+
+        <!-- Roof bump divider line (subtle) -->
+        <line x1="160" y1="220" x2="320" y2="220" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      </svg>
+
+      <!-- Antenna -->
+      <div class="antenna">
+        <div class="antenna-ball"></div>
+        <div class="antenna-pole"></div>
+      </div>
+
+      <!-- Chimney -->
+      <div class="chimney"></div>
+      <div class="smoke">
+        <div class="puff"></div>
+        <div class="puff"></div>
+        <div class="puff"></div>
+      </div>
+
+      <!-- Solar panel -->
+      <div class="solar">
+        <div class="solar-cell"></div>
+        <div class="solar-cell"></div>
+        <div class="solar-cell"></div>
+        <div class="solar-cell"></div>
+      </div>
+
+      <!-- Side ear wings -->
+      <div class="ear-left"><div class="ear-window"></div></div>
+      <div class="ear-right"><div class="ear-window"></div></div>
+
+      <!-- Windows (Eyes) -->
+      <div class="windows-row">
+        <div class="window-frame">
+          <div class="window-dot"></div>
+          <div class="window-dot2"></div>
+          <div class="blinds">
+            <div class="blind-line"></div>
+            <div class="blind-line"></div>
+            <div class="blind-line"></div>
+          </div>
+        </div>
+        <div class="window-frame">
+          <div class="window-dot"></div>
+          <div class="window-dot2"></div>
+          <div class="blinds">
+            <div class="blind-line"></div>
+            <div class="blind-line"></div>
+            <div class="blind-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Door -->
+      <div class="door-area">
+        <div class="door">
+          <div class="door-arch"></div>
+          <div class="door-knob"></div>
+          <div class="door-number">01</div>
+        </div>
+        <div class="door-step"></div>
+      </div>
+
+      <!-- Nameplate -->
+      <div class="nameplate">BILLIONS NETWORK</div>
+
+      <!-- Landscaping -->
+      <div class="landscaping">
+        <div class="bush"></div>
+        <div class="bush small"></div>
+        <div class="bush small"></div>
+        <div class="bush"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="ground"></div>
+</div>
+
+<!-- Info Bar -->
+<div class="info-bar">
+  <div class="info-pill">
+    <span class="icon">🏠</span>
+    <div><div style="font-size:10px;opacity:0.6;letter-spacing:1px">PROPERTY</div><strong>Estate No. 1</strong></div>
+  </div>
+  <div class="info-pill">
+    <span class="icon">💎</span>
+    <div><div style="font-size:10px;opacity:0.6;letter-spacing:1px">TIER</div><strong>Billions+</strong></div>
+  </div>
+  <div class="info-pill">
+    <span class="icon">🌐</span>
+    <div><div style="font-size:10px;opacity:0.6;letter-spacing:1px">NETWORK</div><strong>Premium</strong></div>
+  </div>
+</div>
+
+<p class="sub-text">Exclusively designed for Billions Network members · Ultra Premium Collection</p>
+
+</body>
+</html>
